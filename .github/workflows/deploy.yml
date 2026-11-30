@@ -24,10 +24,13 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Ermittelt automatisch den Unterpfad der Seite:
+      # "/de.hartmut-naumann" unter <user>.github.io, leer bei eigener Domain
+      - id: pages
+        uses: actions/configure-pages@v5
       - run: npm run build
         env:
-          # Leer lassen bei eigener Domain. Ohne Domain: Repo-Variable PATH_PREFIX = /<repo-name>/
-          PATH_PREFIX: ${{ vars.PATH_PREFIX }}
+          PATH_PREFIX: ${{ steps.pages.outputs.base_path }}/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

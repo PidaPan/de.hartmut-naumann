@@ -1,5 +1,11 @@
 import { HtmlBasePlugin } from "@11ty/eleventy";
 
+// Macht aus "", "/", "/repo", "repo/" usw. immer "/" bzw. "/repo/"
+function normalizePrefix(p) {
+  const clean = String(p || "").replace(/^\/+|\/+$/g, "");
+  return clean ? `/${clean}/` : "/";
+}
+
 export default function (eleventyConfig) {
   // Bilder, CSS und JS unverändert übernehmen
   eleventyConfig.addPassthroughCopy("src/images");
@@ -37,7 +43,7 @@ export default function (eleventyConfig) {
 
   return {
     dir: { input: "src", includes: "_includes", data: "_data", output: "_site" },
-    pathPrefix: process.env.PATH_PREFIX || "/",
+    pathPrefix: normalizePrefix(process.env.PATH_PREFIX),
     markdownTemplateEngine: "njk",
     htmlTemplateEngine: "njk",
   };

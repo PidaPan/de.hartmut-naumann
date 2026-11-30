@@ -24,8 +24,8 @@ Pages CMS (Browser)  →  Commit ins Repo  →  GitHub Action baut die Seite  �
 Im Repo unter **Settings › Pages › Build and deployment › Source** die Option **GitHub Actions** wählen.
 Der Workflow `.github/workflows/deploy.yml` läuft bei jedem Push auf `main`. Ob er durchgelaufen ist, siehst du im Reiter **Actions**.
 
-**Ohne eigene Domain**, also unter `https://<USER>.github.io/hartmut-naumann-website/`:
-Unter **Settings › Secrets and variables › Actions › Variables** eine Variable `PATH_PREFIX` mit dem Wert `/hartmut-naumann-website/` anlegen.
+**Ohne eigene Domain**, also unter `https://<USER>.github.io/<repo-name>/`:
+Hier ist nichts weiter zu tun. Der Workflow erkennt den Unterpfad automatisch über `actions/configure-pages` und setzt alle Links auf CSS, Bilder und Skripte passend.
 
 **Mit eigener Domain**, z. B. `www.hartmut-naumann.de`:
 - Unter **Settings › Pages › Custom domain** die Domain eintragen und danach **Enforce HTTPS** aktivieren.
@@ -38,7 +38,7 @@ Unter **Settings › Secrets and variables › Actions › Variables** eine Vari
   | A | @ | 185.199.109.153 |
   | A | @ | 185.199.110.153 |
   | A | @ | 185.199.111.153 |
-- Die Variable `PATH_PREFIX` wird in diesem Fall nicht gebraucht.
+- Nach dem Umstellen auf die Domain einmal den Workflow neu laufen lassen (**Actions › Website veröffentlichen › Run workflow**), damit die Links wieder ohne Unterpfad gebaut werden.
 - In `src/_data/site.json` das Feld `url` auf die Domain setzen.
 
 ### 3. Pages CMS verbinden
