@@ -1,9 +1,9 @@
 ---
-title: "Popularmusik-Zentrum Hannover"
+title: "Popularmusik-Zentrum Hannover eröffnet"
 date: 2025-01-01
-meta: "seit Januar 2025"
+meta: "Januar 2025"
 image: "/images/pmz.jpg"
+logo: true
 link: "https://www.pmz-hannover.de/"
-featured: false
 ---
 Workshops, Seminare und Kurse zu Pop, Rock und Jazz.

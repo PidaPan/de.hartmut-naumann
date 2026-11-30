@@ -6,33 +6,34 @@
   <title>{% if title %}{{ title }} – {% endif %}{{ site.name }} · {{ site.tagline }}</title>
   <meta name="description" content="{{ description or texte.hero_intro }}">
   <meta property="og:title" content="{{ site.name }} – {{ site.tagline }}">
-  <meta property="og:image" content="{{ site.url }}/images/hero-buehne.jpg">
+  <meta property="og:description" content="{{ texte.hero_intro }}">
+  <meta property="og:image" content="{{ site.url }}{{ texte.hero_bild }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-<header class="site-header">
-  <nav class="nav wrap" aria-label="Hauptnavigation">
-    <a class="brand" href="/">{{ site.name }}</a>
-    <ul>
-      <li><a href="/#gitarre-gesang">Gitarre &amp; Gesang</a></li>
-      <li><a href="/#aktuelles">Aktuelles</a></li>
-      <li><a href="/#musik">Musik</a></li>
-      <li><a href="/#publikationen">Publikationen</a></li>
-      <li><a href="/#vita">Vita</a></li>
-      <li><a href="/#indien">Indien</a></li>
-      <li><a class="cta" href="/#kontakt">Kontakt →</a></li>
-    </ul>
-  </nav>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="/"><strong>{{ site.name }}</strong><span>{{ site.tagline }}</span></a>
+    <nav aria-label="Hauptnavigation">
+      <a href="/#profil">Profil</a>
+      <a href="/#arbeit">Arbeit</a>
+      <a href="/#werdegang">Werdegang</a>
+      <a href="/#veroeffentlichungen">Veröffentlichungen</a>
+      <a href="/#medien">Medien</a>
+      <a href="/#presse">Presse</a>
+      <a class="btn btn-primary" href="/#kontakt">Kontakt</a>
+    </nav>
+  </div>
 </header>
 <main>
 {{ content | safe }}
 </main>
-<footer class="site-footer">
+<footer class="footer">
   <div class="wrap">
     <span>© {{ "" | year }} {{ site.name }}</span>
-    <span><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a> · <a href="#">nach oben ↑</a></span>
+    <span><a href="{{ site.facebook }}">Facebook</a> · <a href="{{ site.youtube }}">YouTube</a> · <a href="{{ site.flickr }}">Flickr</a> · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span>
   </div>
 </footer>
 <script src="/js/filter.js" defer></script>

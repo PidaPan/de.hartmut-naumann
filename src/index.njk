@@ -2,169 +2,190 @@
 layout: base.njk
 ---
 {%- set t = texte -%}
+{%- set dl = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>' -%}
 
-<section class="hero wrap" id="start">
+<!-- Einstieg -->
+<section class="wrap hero" id="start">
   <div class="hero-text">
-    <p class="hero-tagline">{{ site.tagline }}</p>
-    <h1>Hartmut<br>Naumann</h1>
-    <p class="hero-intro">{{ t.hero_intro }}</p>
-    <div class="hero-actions">
-      <a class="btn" href="{{ site.spotify }}">„Balloon Ride“ hören</a>
-      <a href="#gitarre-gesang" style="font-weight:600">Gitarre &amp; Gesang entdecken ↓</a>
-    </div>
+    <p class="position">{{ site.position }}</p>
+    <h1>{{ site.name }}</h1>
+    <p class="lead">{{ t.hero_intro }}</p>
+    <dl class="fakten">
+      {%- for f in t.hero_fakten %}
+      <div><dt>{{ f.label }}</dt><dd>{{ f.wert }}</dd></div>
+      {%- endfor %}
+    </dl>
   </div>
-  <div class="hero-media">
-    <img class="main" src="{{ t.hero_bild }}" alt="Hartmut Naumann mit Gitarre auf der Bühne">
-    <img class="inset" src="{{ t.hero_portrait }}" alt="Porträt Hartmut Naumann">
-  </div>
+  <figure><img src="{{ t.hero_bild }}" alt="{{ site.name }} auf der Bühne"></figure>
 </section>
 
-<div class="wrap"><hr class="trenner"></div>
-
-<section class="wrap section" id="gitarre-gesang">
-  <h2>Gitarre und Gesang</h2>
-  <p class="lead" style="margin-top:12px">{{ t.gg_intro }}</p>
-  <div class="duo">
-    <article>
-      <img src="{{ t.gitarre_bild }}" alt="Hartmut Naumann spielt Konzertgitarre">
-      <p class="label">Solo · Duo · Trio</p>
-      <h3>Gitarre</h3>
-      <p>{{ t.gitarre_text }}</p>
-    </article>
-    <article>
-      <img src="{{ t.gesang_bild }}" alt="Chor mit Band in einer Kirche">
-      <p class="label">Songs · Chor · Stimmbildung</p>
-      <h3>Gesang</h3>
-      <p>{{ t.gesang_text }}</p>
-    </article>
-  </div>
-</section>
-
-<section class="tint" id="aktuelles">
-  <div class="wrap section">
-    <h2>Aktuelles</h2>
-    <div class="news">
-      {%- set feature = collections.aktuelles | featured -%}
-      {%- if feature %}
-      <article class="news-feature">
-        <img src="{{ feature.data.image }}" alt="{{ feature.data.title }}">
-        <p class="label">{{ feature.data.meta }}</p>
-        <h3>{{ feature.data.title }}</h3>
-        <div class="body">{{ feature.content | safe }}</div>
-        {%- if feature.data.link %}<a class="more" href="{{ feature.data.link }}">Mehr erfahren →</a>{% endif %}
-      </article>
+<!-- Kurzbiografie -->
+<section class="grau" id="profil">
+  <div class="wrap section profil">
+    <img src="{{ t.portrait }}" alt="Porträt {{ site.name }}">
+    <div class="profil-text">
+      <h2>Kurzbiografie</h2>
+      {%- for absatz in t.kurzbio | absaetze %}
+      <p>{{ absatz }}</p>
+      {%- endfor %}
+      {%- if site.bio_pdf or site.pressefotos %}
+      <div class="downloads">
+        {%- if site.bio_pdf %}<a class="btn" href="{{ site.bio_pdf }}" download>{{ dl | safe }}Biografie (PDF)</a>{% endif %}
+        {%- if site.pressefotos %}<a class="btn" href="{{ site.pressefotos }}" download>{{ dl | safe }}Pressefotos</a>{% endif %}
+      </div>
+      <p class="hinweis">Text und Fotos zur freien Verwendung für Veranstalter und Presse.</p>
       {%- endif %}
-      <div class="news-list">
-        {%- for n in collections.aktuelles %}{% if n !== feature %}
-        <a class="news-item" href="{{ n.data.link or '#aktuelles' }}">
-          {%- if n.data.image %}<img src="{{ n.data.image }}" alt="">{% endif %}
-          <div>
-            <div class="meta">{{ n.data.meta }}</div>
-            <h3>{{ n.data.title }}</h3>
-            <div class="body">{{ n.content | striptags }}</div>
-          </div>
-        </a>
-        {%- endif %}{% endfor %}
-      </div>
     </div>
   </div>
 </section>
 
-<section id="musik">
-  <img class="band" src="{{ t.jesaja_bild }}" alt="Konzert mit Band in einer Kirche">
-  <div class="wrap section row">
-    <div class="jesaja-text">
-      <p class="label">Pop- und Gospeloratorium · Text &amp; Musik: H. Naumann</p>
-      <h2>Jesaja – Der lange Weg in die Freiheit</h2>
-      <p>{{ t.jesaja_text }}</p>
-      <blockquote>„{{ t.jesaja_zitat }}“</blockquote>
-      <a class="more" href="{{ t.jesaja_link }}">jesaja-oratorium.de →</a>
-    </div>
-    <div class="videos">
-      <h3>Videos &amp; Audios</h3>
-      <ol>
-        {%- for v in collections.videos %}
-        <li><a href="https://www.youtube.com/watch?v={{ v.data.youtube_id }}"><span class="nr">{{ loop.index }}</span><span>{{ v.data.title }}</span><span class="yt">YouTube →</span></a></li>
-        {%- endfor %}
-      </ol>
-      <p class="muted" style="margin-top:18px;font-size:16px">Alles weitere auf <a href="{{ site.youtube }}">YouTube</a> und <a href="{{ site.spotify }}">Spotify</a>.</p>
-    </div>
+<!-- Arbeitsschwerpunkte -->
+<section class="wrap section" id="arbeit">
+  <h2>Arbeitsschwerpunkte</h2>
+  <p class="intro">{{ t.schwerpunkte_intro }}</p>
+  <div class="felder">
+    {%- for f in t.schwerpunkte %}
+    <article class="feld">
+      <img src="{{ f.bild }}" alt="{{ f.alt }}" loading="lazy">
+      <h3>{{ f.titel }}</h3>
+      <p>{{ f.text }}</p>
+      {%- if f.link %}<a href="{{ f.link }}">{{ f.link_text }} →</a>{% endif %}
+    </article>
+    {%- endfor %}
   </div>
 </section>
 
-<section class="tint" id="publikationen">
+<!-- Werdegang -->
+<section class="grau" id="werdegang">
   <div class="wrap section">
-    <div class="pub-head">
-      <div>
-        <h2>Noten, Bücher, CDs</h2>
-        <p class="muted" style="margin-top:14px;max-width:600px">Fast alles erschienen im Strube-Verlag München. Bestellen beim Verlag oder direkt über das <a href="#kontakt">Kontaktformular</a>.</p>
-      </div>
-      <div class="filter" role="group" aria-label="Publikationen filtern">
-        {%- for f in ["Alle", "Noten", "CDs", "Bücher", "Texte"] %}
-        <button type="button" data-filter="{{ f }}" aria-pressed="{{ 'true' if f == 'Alle' else 'false' }}">{{ f }}</button>
-        {%- endfor %}
-      </div>
-    </div>
-    <div class="pubs">
-      {%- for p in collections.publikationen %}
-      <article class="pub" data-kategorie="{{ p.data.kategorie }}">
-        <img src="{{ p.data.cover }}" alt="Cover: {{ p.data.title }}" loading="lazy">
-        <div class="kat">{{ p.data.meta }}</div>
-        <h3>{{ p.data.title }}</h3>
-        <div class="body">{{ p.content | striptags }}</div>
-        <div class="foot"><span>{{ p.data.preis }}</span>{% if p.data.link %}<a href="{{ p.data.link }}">{{ p.data.link_text or "Bestellen" }} →</a>{% endif %}</div>
-      </article>
+    <h2 style="margin-bottom:40px">Beruflicher Werdegang</h2>
+    <ol class="werdegang">
+      {%- for w in collections.werdegang %}
+      <li>
+        <span class="zeit">{{ w.data.zeit }}</span>
+        <span class="rolle"><strong>{{ w.data.title }}</strong><span>{{ w.data.ort }}</span></span>
+        <span class="notiz">{{ w.content | striptags | trim }}</span>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<!-- Veröffentlichungen -->
+<section class="wrap section" id="veroeffentlichungen">
+  <h2>Veröffentlichungen</h2>
+  <p class="intro">{{ t.werke_intro }}</p>
+  <div class="auswahl">
+    {%- for p in collections.publikationen | hervorgehoben | erste(4) %}
+    <a href="{{ p.data.link or '#kontakt' }}">
+      <img src="{{ p.data.cover }}" alt="Cover: {{ p.data.title }}" loading="lazy">
+      <span class="meta">{{ p.data.art }}{% if p.data.jahr %} · {{ p.data.jahr }}{% endif %}</span>
+      <span class="titel">{{ p.data.title }}</span>
+      <span class="cta">{{ p.data.link_text or "Bestellen" }} →</span>
+    </a>
+    {%- endfor %}
+  </div>
+
+  <div class="verz-kopf">
+    <h3>Gesamtverzeichnis</h3>
+    <div class="tabs" role="group" aria-label="Verzeichnis filtern">
+      {%- for f in ["Alle", "Tonträger", "Noten", "Bücher", "Texte"] %}
+      <button type="button" data-filter="{{ f }}" aria-pressed="{{ 'true' if f == 'Alle' else 'false' }}">{{ f }}</button>
       {%- endfor %}
     </div>
   </div>
-</section>
-
-<section class="wrap section row" id="vita">
-  <div class="vita-bild">
-    <h2>Vita</h2>
-    <img src="{{ t.vita_intro_bild }}" alt="Hartmut Naumann im Workshop am Keyboard" loading="lazy">
+  <div class="tabelle">
+    <table>
+      <thead><tr><th scope="col"><span class="sr">Cover</span></th><th scope="col">Titel</th><th scope="col">Art</th><th scope="col">Jahr</th><th scope="col">Preis</th><th scope="col"><span class="sr">Link</span></th></tr></thead>
+      <tbody>
+        {%- for p in collections.publikationen %}
+        <tr data-gruppe="{{ p.data.gruppe }}">
+          <td><img src="{{ p.data.cover }}" alt="" loading="lazy"></td>
+          <td><span class="titel">{{ p.data.title }}</span><span class="notiz">{{ p.data.notiz }}</span></td>
+          <td>{{ p.data.art }}</td>
+          <td class="zahl">{{ p.data.jahr or "–" }}</td>
+          <td>{{ p.data.preis or "–" }}</td>
+          <td class="link">{% if p.data.link %}<a href="{{ p.data.link }}">{{ p.data.link_text or "Bestellen" }}</a>{% endif %}</td>
+        </tr>
+        {%- endfor %}
+      </tbody>
+    </table>
   </div>
-  <dl class="vita-liste">
-    {%- for s in collections.vita %}
-    <div><dt>{{ s.data.zeit }}</dt><dd><div class="t">{{ s.data.title }}</div><div class="b">{{ s.content | striptags }}</div></dd></div>
-    {%- endfor %}
-  </dl>
 </section>
 
-<section class="indien" id="indien">
+<!-- Medien -->
+<section class="medien" id="medien">
   <div class="wrap section">
-    <div class="indien-head">
-      <h2>Indien: Musik, die Grenzen überwindet</h2>
-      <p>{{ t.indien_text }}</p>
+    <div class="medien-haupt">
+      <h2>Hören &amp; Sehen</h2>
+      <a class="video" href="https://www.youtube.com/watch?v={{ t.medien_video_id }}">
+        <img src="{{ t.medien_bild }}" alt="{{ t.medien_video_titel }}" loading="lazy">
+        <span class="play"><span class="knopf"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7 4 20 12 7 20"/></svg></span><span class="label">{{ t.medien_video_titel }}</span></span>
+      </a>
+      <p>{{ t.medien_text }}{% if t.medien_link %} <a href="{{ t.medien_link }}">{{ t.medien_link_text }}</a>{% endif %}</p>
     </div>
-    <div class="galerie">
-      {%- for b in t.indien_bilder %}<img src="{{ b.bild }}" alt="{{ b.alt }}" loading="lazy">{% endfor %}
-    </div>
-    <div class="music-moves">
-      <h3>Music Moves 2012</h3>
-      <p>{{ t.music_moves_text }}</p>
-      <span><a href="{{ t.music_moves_trailer }}" style="font-weight:600">Trailer ansehen →</a> &nbsp; <a href="{{ site.flickr }}" style="font-weight:600">Fotos auf Flickr →</a></span>
+    <div class="medien-liste">
+      <h3>Weitere Videos</h3>
+      <ul>
+        {%- for v in collections.videos %}
+        <li><a href="https://www.youtube.com/watch?v={{ v.data.youtube_id }}"><span>{{ v.data.title }}</span><span>YouTube ↗</span></a></li>
+        {%- endfor %}
+      </ul>
+      <div class="kanaele">
+        <a href="{{ site.spotify }}">Spotify</a>
+        <a href="{{ site.youtube }}">YouTube-Kanal</a>
+        <a href="{{ site.flickr }}">Fotos auf Flickr</a>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="wrap section row" id="kontakt">
-  <div class="kontakt-text">
-    <h2>Kontakt</h2>
-    <p>{{ t.kontakt_text }}</p>
-    <a class="mail" href="mailto:{{ site.email }}">{{ site.email }}</a>
-    <p class="muted" style="font-size:16px"><a href="{{ site.facebook }}">Facebook</a> · <a href="{{ site.youtube }}">YouTube</a> · <a href="{{ site.flickr }}">Flickr</a></p>
+<!-- Aktuelles & Presse -->
+<section class="wrap section" id="presse">
+  <h2 style="margin-bottom:40px">Aktuelles &amp; Presse</h2>
+  <div class="karten">
+    {%- for n in collections.aktuelles | erste(4) %}
+    {%- if n.data.link %}<a class="karte" href="{{ n.data.link }}">{% else %}<article class="karte">{% endif %}
+      {%- if n.data.image %}<img src="{{ n.data.image }}" alt=""{% if n.data.logo %} class="logo"{% endif %} loading="lazy">{% endif %}
+      <span class="inhalt">
+        <span class="meta">{{ n.data.meta }}</span>
+        <span class="titel">{{ n.data.title }}</span>
+        <span class="text">{{ n.content | striptags | trim }}</span>
+      </span>
+    {% if n.data.link %}</a>{% else %}</article>{% endif %}
+    {%- endfor %}
   </div>
-  {%- if site.formspree_id %}
-  <form class="form" action="https://formspree.io/f/{{ site.formspree_id }}" method="POST">
-    <label>Name *<input type="text" name="name" required></label>
-    <label>E-Mail *<input type="email" name="email" required></label>
-    <label>Nachricht *<textarea name="message" rows="5" required></textarea></label>
-    <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <div class="unten">
-      <small>* Pflichtfelder. Es gilt die <a href="/datenschutz/">Datenschutzerklärung</a>.</small>
-      <button class="btn" type="submit">Nachricht senden</button>
+</section>
+
+<!-- Kontakt -->
+<section class="grau kontakt" id="kontakt">
+  <div class="wrap section">
+    <div class="kontakt-text">
+      <h2>Kontakt</h2>
+      <p>{{ t.kontakt_text }}</p>
+      <ul>
+        {%- for k in t.kontakt_punkte %}<li>{{ k }}</li>{% endfor %}
+      </ul>
+      <a class="mail" href="mailto:{{ site.email }}">{{ site.email }}</a>
     </div>
-  </form>
-  {%- endif %}
+    {%- if site.formspree_id %}
+    <form class="form" action="https://formspree.io/f/{{ site.formspree_id }}" method="POST">
+      <div class="zeile">
+        <label>Name *<input type="text" name="name" required></label>
+        <label>E-Mail *<input type="email" name="email" required></label>
+      </div>
+      <label>Anliegen
+        <select name="anliegen">
+          <option>Workshop / Seminar</option><option>Konzert</option><option>Notenbestellung</option><option>Presse</option><option>Sonstiges</option>
+        </select>
+      </label>
+      <label>Nachricht *<textarea name="message" rows="5" required></textarea></label>
+      <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="unten">
+        <small>* Pflichtfelder · Es gilt die <a href="/datenschutz/">Datenschutzerklärung</a>.</small>
+        <button class="btn btn-primary" type="submit">Nachricht senden</button>
+      </div>
+    </form>
+    {%- endif %}
+  </div>
 </section>

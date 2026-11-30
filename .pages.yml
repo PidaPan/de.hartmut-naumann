@@ -1,0 +1,153 @@
+# Konfiguration für Pages CMS (https://pagescms.org)
+# Legt fest, welche Inhalte im Browser-Editor bearbeitet werden können.
+
+media:
+  - name: bilder
+    label: Bilder
+    input: src/images
+    output: /images
+    extensions: [jpg, jpeg, png, webp, gif, svg]
+  - name: downloads
+    label: Downloads (PDF, ZIP)
+    input: src/downloads
+    output: /downloads
+
+content:
+  - name: aktuelles
+    label: Aktuelles & Presse
+    type: collection
+    path: src/aktuelles
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Titel, type: string, required: true }
+      - { name: date, label: Datum, type: date, required: true, description: "Die vier neuesten Beiträge erscheinen auf der Startseite." }
+      - { name: meta, label: Kleine Zeile über dem Titel, type: string, description: "z. B. NDR Kultur · 15.01.2025" }
+      - { name: image, label: Bild, type: image, options: { media: bilder } }
+      - { name: logo, label: Bild ist ein Logo, type: boolean, description: "Logos werden vollständig gezeigt statt beschnitten." }
+      - { name: link, label: Link, type: string, description: "Wohin die Karte führt. Leer lassen, wenn es keinen gibt." }
+      - { name: body, label: Kurztext, type: rich-text }
+
+  - name: publikationen
+    label: Veröffentlichungen
+    type: collection
+    path: src/publikationen
+    view:
+      fields: [title, art, order]
+      default: { sort: order, order: asc }
+    fields:
+      - { name: title, label: Titel, type: string, required: true }
+      - { name: order, label: Reihenfolge, type: number, description: "Kleinere Zahl = weiter oben" }
+      - name: gruppe
+        label: Gruppe (für den Filter)
+        type: select
+        options:
+          values: [Tonträger, Noten, Bücher, Texte]
+      - { name: art, label: Art, type: string, description: "z. B. CD, Chornoten, Lehrbuch" }
+      - { name: jahr, label: Jahr, type: string }
+      - { name: preis, label: Preis, type: string }
+      - { name: notiz, label: Kurzbeschreibung, type: string, description: "Eine Zeile unter dem Titel" }
+      - { name: cover, label: Cover, type: image, options: { media: bilder } }
+      - { name: link, label: Link, type: string, description: "#kontakt = Kontaktformular" }
+      - { name: link_text, label: Link-Text, type: string, default: Bestellen }
+      - { name: hervorheben, label: In der Auswahl oben zeigen, type: boolean, description: "Die ersten vier markierten Titel erscheinen groß." }
+
+  - name: werdegang
+    label: Werdegang
+    type: collection
+    path: src/werdegang
+    view:
+      fields: [zeit, title, order]
+      default: { sort: order, order: asc }
+    fields:
+      - { name: title, label: Funktion, type: string, required: true }
+      - { name: zeit, label: Zeitraum, type: string, description: "z. B. 2016 – 2024 oder seit 2025" }
+      - { name: ort, label: Institution / Ort, type: string }
+      - { name: order, label: Reihenfolge, type: number, description: "1 = ganz oben (neueste Station)" }
+      - { name: body, label: Beschreibung, type: rich-text }
+
+  - name: videos
+    label: Videos
+    type: collection
+    path: src/videos
+    view:
+      fields: [title, order]
+      default: { sort: order, order: asc }
+    fields:
+      - { name: title, label: Titel, type: string, required: true }
+      - { name: youtube_id, label: YouTube-ID, type: string, description: "Der Teil nach watch?v= in der YouTube-Adresse" }
+      - { name: order, label: Reihenfolge, type: number }
+
+  - name: texte
+    label: Texte der Startseite
+    type: file
+    path: src/_data/texte.json
+    fields:
+      - { name: hero_intro, label: Einleitung oben, type: text }
+      - { name: hero_bild, label: Großes Bild oben, type: image, options: { media: bilder } }
+      - name: hero_fakten
+        label: Eckdaten unter der Einleitung
+        type: object
+        list: { max: 4 }
+        fields:
+          - { name: label, label: Beschriftung, type: string }
+          - { name: wert, label: Inhalt, type: string }
+      - { name: portrait, label: Porträt (Kurzbiografie), type: image, options: { media: bilder } }
+      - { name: kurzbio, label: Kurzbiografie, type: text, description: "Leerzeile = neuer Absatz" }
+      - { name: schwerpunkte_intro, label: Arbeitsschwerpunkte – Einleitung, type: string }
+      - name: schwerpunkte
+        label: Arbeitsschwerpunkte
+        type: object
+        list: true
+        fields:
+          - { name: titel, label: Titel, type: string }
+          - { name: text, label: Text, type: text }
+          - { name: bild, label: Bild, type: image, options: { media: bilder } }
+          - { name: alt, label: Bildbeschreibung, type: string }
+          - { name: link_text, label: Link-Text, type: string }
+          - { name: link, label: Link, type: string }
+      - { name: werke_intro, label: Veröffentlichungen – Einleitung, type: text }
+      - { name: medien_video_id, label: Hauptvideo – YouTube-ID, type: string }
+      - { name: medien_video_titel, label: Hauptvideo – Titel, type: string }
+      - { name: medien_bild, label: Hauptvideo – Vorschaubild, type: image, options: { media: bilder } }
+      - { name: medien_text, label: Hauptvideo – Text, type: text }
+      - { name: medien_link, label: Hauptvideo – Link, type: string }
+      - { name: medien_link_text, label: Hauptvideo – Link-Text, type: string }
+      - { name: kontakt_text, label: Kontakt – Text, type: text }
+      - { name: kontakt_punkte, label: Kontakt – Stichpunkte, type: string, list: true }
+
+  - name: site
+    label: Allgemeine Einstellungen
+    type: file
+    path: src/_data/site.json
+    fields:
+      - { name: name, label: Name, type: string }
+      - { name: tagline, label: Untertitel, type: string }
+      - { name: position, label: Aktuelle Position, type: string }
+      - { name: url, label: Adresse der Website, type: string }
+      - { name: email, label: E-Mail, type: string }
+      - { name: formspree_id, label: Formspree-ID (Kontaktformular), type: string, description: "Leer = kein Formular, nur E-Mail-Link" }
+      - { name: bio_pdf, label: Biografie als PDF, type: file, options: { media: downloads }, description: "Leer = Knopf wird nicht gezeigt" }
+      - { name: pressefotos, label: Pressefotos (ZIP), type: file, options: { media: downloads }, description: "Leer = Knopf wird nicht gezeigt" }
+      - { name: spotify, label: Spotify, type: string }
+      - { name: youtube, label: YouTube, type: string }
+      - { name: facebook, label: Facebook, type: string }
+      - { name: flickr, label: Flickr, type: string }
+
+  - name: rechtliches
+    label: Impressum & Datenschutz
+    type: collection
+    path: src
+    filename: "{primary}.md"
+    fields:
+      - { name: title, label: Titel, type: string, hidden: true }
+      - { name: layout, type: string, hidden: true }
+      - { name: permalink, type: string, hidden: true }
+      - { name: body, label: Inhalt, type: code }
+
+actions:
+  - name: deploy
+    label: Seite neu veröffentlichen
+    workflow: deploy.yml

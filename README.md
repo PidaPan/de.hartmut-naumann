@@ -1,4 +1,4 @@
-# Website Hartmut Naumann
+# Website Hartmut Naumann – Künstler- und Dozentenprofil
 
 Statische Website, gebaut mit [Eleventy](https://www.11ty.dev/), veröffentlicht über **GitHub Pages** und im Browser bearbeitbar mit **[Pages CMS](https://pagescms.org)**.
 
@@ -55,25 +55,27 @@ Eine statische Seite kann selbst keine E-Mails verschicken. Dafür:
 
 Ist das Feld leer, zeigt die Seite nur den E-Mail-Link.
 
-### 5. Vor dem Livegang
+### 5. Pressematerial (optional)
+Unter **Allgemeine Einstellungen** lassen sich eine **Biografie als PDF** und ein **ZIP mit Pressefotos** hochladen. Die Dateien landen in `src/downloads/`. Erst wenn eine Datei hinterlegt ist, erscheint unter der Kurzbiografie der passende Download-Knopf.
+
+### 6. Vor dem Livegang
 - [ ] `src/impressum.md` mit den echten Angaben füllen. Die Platzhalter sind mit `[…]` markiert.
 - [ ] `src/datenschutz.md` durch eine vollständige Datenschutzerklärung ersetzen.
+- [ ] Unter **Werdegang** die fehlenden Jahreszahlen ergänzen: Studium und Beginn in Hamburg, markiert mit `[Jahr]`.
 - [ ] Titel für die Videos 4–7 ergänzen (unter **Videos**).
-- [ ] Beim Podcast-Beitrag unter **Aktuelles** einen Link eintragen.
 - [ ] Ältere Cover in besserer Auflösung austauschen, falls vorhanden.
 
 ## Inhalte pflegen
 
 | Was | Wo im CMS | Datei im Repo |
 |---|---|---|
-| Neuigkeit hinzufügen | Aktuelles › Neu | `src/aktuelles/*.md` |
-| Neues Notenheft / neue CD | Publikationen › Neu | `src/publikationen/*.md` |
-| Lebenslauf-Station | Vita | `src/vita/*.md` |
+| Neuigkeit / Pressemeldung | Aktuelles & Presse › Neu (die 4 neuesten erscheinen) | `src/aktuelles/*.md` |
+| Neues Album, Notenheft, Buch | Veröffentlichungen › Neu | `src/publikationen/*.md` |
+| Titel in der großen Auswahl zeigen | Veröffentlichungen › „In der Auswahl oben zeigen“ (die ersten 4) | – |
+| Station im Lebenslauf | Werdegang | `src/werdegang/*.md` |
 | YouTube-Video | Videos | `src/videos/*.md` |
-| Texte & Bilder der Startseite | Texte der Startseite | `src/_data/texte.json` |
-| E-Mail, Social-Links | Allgemeine Einstellungen | `src/_data/site.json` |
-
-**Tipp:** Wird bei einem Beitrag in „Aktuelles“ **Groß hervorheben** angehakt, erscheint er groß links. Es wird immer der neueste hervorgehobene Beitrag gezeigt.
+| Einleitung, Kurzbiografie, Schwerpunkte, Hauptvideo | Texte der Startseite | `src/_data/texte.json` |
+| Position, E-Mail, Links, Downloads | Allgemeine Einstellungen | `src/_data/site.json` |
 
 ## Lokal ansehen (für Entwickler)
 
