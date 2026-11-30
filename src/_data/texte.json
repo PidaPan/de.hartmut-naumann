@@ -1,0 +1,41 @@
+{
+  "hero_intro": "Gitarrist und Sänger, ausgebildet in Jazz, Rock und Pop. Er schreibt Songs, Chorsätze und Oratorien, unterrichtet seit über dreißig Jahren – und leitet heute das Popularmusik-Zentrum in Hannover.",
+  "hero_bild": "/images/hero-buehne.jpg",
+  "hero_portrait": "/images/hero-portrait.jpg",
+  "gg_intro": "Gitarre und Gesang waren seine Hauptfächer an der Musikhochschule „Carl Maria von Weber“ in Dresden – und sind bis heute der Kern seiner Musik.",
+  "gitarre_text": "Solostücke zwischen Blues, Folk und Pop, am liebsten im Duo oder Trio. Mit Ingo Hassenstein entstand das Album „Balloon Ride“, davor die CD „Guitar Tunes“ – beide auch als Notenhefte mit Tabulatur, damit andere sie nachspielen können.",
+  "gitarre_bild": "/images/gitarre.jpg",
+  "gesang_text": "Eigene Songs auf Deutsch, Chorsätze für Gemeinde- und Popchöre und viele Chorworkshops. Seine Gesangsschule „Gesang in Jazz, Rock, Pop“ verbindet Stimmbildung mit acht Songs von Swing bis Rock.",
+  "gesang_bild": "/images/gesang-chor.jpg",
+  "jesaja_bild": "/images/jesaja-band.jpg",
+  "jesaja_text": "587 v. Chr. zerstört Nebukadnezar Jerusalem, große Teile des Volkes Israel werden nach Babylon verschleppt. Der Prophet Jesaja kündigt die nahe Befreiung an – und die Rückkehr in die Heimat wird Wirklichkeit. Erzählt mit Pop, Rock und Gospel in verständlicher Sprache, seit der Uraufführung vielfach im In- und Ausland aufgeführt.",
+  "jesaja_zitat": "Die Sehnsucht nach Freiheit macht die Story auch nach 2600 Jahren noch brandaktuell.",
+  "jesaja_link": "http://www.jesaja-oratorium.de",
+  "vita_intro_bild": "/images/vita-unterricht.jpg",
+  "indien_text": "Seit 2005 reist Hartmut Naumann regelmäßig nach Odisha – nach Nabarangpur, Koraput, Jeypore und Malkangiri. 2014/15 lebte er sechs Monate mit seiner Frau dort und arbeitete mit jungen Dalit- und Adivasi-Musikern. Aus Workshops und Konzerten wurden Freundschaften.",
+  "indien_bilder": [
+    {
+      "bild": "/images/indien-1.jpg",
+      "alt": "Junge Musiker in Indien mit Gitarren"
+    },
+    {
+      "bild": "/images/indien-2.jpg",
+      "alt": "Tabla-Spieler in Indien"
+    },
+    {
+      "bild": "/images/indien-3.jpg",
+      "alt": "Workshop am Keyboard in Indien"
+    },
+    {
+      "bild": "/images/indien-4.jpg",
+      "alt": "Gottesdienst mit Musik in Indien"
+    },
+    {
+      "bild": "/images/indien-5.jpg",
+      "alt": "Markt in Odisha"
+    }
+  ],
+  "music_moves_text": "In Saptamaha entwickelten junge Adivasi und Dalit gemeinsam eine Musikperformance. Das Projekt ist auf DVD dokumentiert.",
+  "music_moves_trailer": "https://www.youtube.com/watch?v=-7Ct08Pu5FE",
+  "kontakt_text": "Workshops, Chorarbeit, Konzerte oder eine Notenbestellung – ich freue mich über eine Nachricht."
+}

@@ -1,0 +1,14 @@
+{
+  "name": "hartmut-naumann-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Website von Hartmut Naumann – Musiker, Songwriter, Komponist",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.0.0"
+  }
+}
